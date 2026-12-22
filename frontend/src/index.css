@@ -1,0 +1,169 @@
+:root {
+  --bg-canvas: #07090d;
+  --glass-bg: rgba(13, 16, 23, 0.82);
+  --glass-elevated: rgba(20, 24, 34, 0.9);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp dark-mode filter for free OpenStreetMap tiles */
+.dark-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(96%) saturate(70%);
+}
+
+.leaflet-container {
+  background: #07090d;
+  font-family: inherit;
+}
+
+.leaflet-control-attribution {
+  background: rgba(13, 16, 23, 0.7) !important;
+  color: #52525b !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #71717a !important;
+}
+
+/* Custom Map Markers */
+.feature-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease;
+}
+
+.feature-pin:hover {
+  transform: scale(1.14) translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+}
+
+.feature-pin.is-candidate {
+  border-style: dashed;
+  animation: candidate-ring 2s infinite;
+}
+
+.feature-pin.is-inactive {
+  opacity: 0.4;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.feature-pin.is-hazard-hit {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.55), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.vehicle-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22d3ee;
+  border: 2px solid #07090d;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.vehicle-dot:hover {
+  transform: scale(1.3);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@keyframes candidate-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes live-beacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.live-beacon {
+  animation: live-beacon 1.8s ease-in-out infinite;
+}
+
+@keyframes radar-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.radar-ping {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #22d3ee;
+  background: rgba(34, 211, 238, 0.18);
+  animation: radar-ripple 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
